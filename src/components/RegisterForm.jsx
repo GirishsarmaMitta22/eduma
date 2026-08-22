@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Mail, Lock, User, Eye, EyeOff, ArrowRight, GraduationCap, School, ShieldAlert, IdCard, Sparkles } from 'lucide-react';
+import { Mail, Lock, User, Eye, EyeOff, ArrowRight, ShieldAlert, IdCard, Sparkles } from 'lucide-react';
 
-export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRole, showToast }) {
+export default function RegisterForm({ onRegister, onSwitchToLogin, showToast }) {
   const [formData, setFormData] = useState({
     fullName: '',
     admissionNo: '',
@@ -34,18 +34,11 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
     return { text: 'Strong', color: 'bg-emerald-500' };
   };
 
-  const generateSuggestedId = () => {
-    const prefix = role === 'student' ? 'EDM-2026-' : 'FAC-EDM-';
-    const rand = Math.floor(1000 + Math.random() * 9000);
-    setFormData(prev => ({ ...prev, admissionNo: `${prefix}${rand}` }));
-    if (errors.admissionNo) setErrors({ ...errors, admissionNo: null });
-  };
-
   const validate = () => {
     const newErrors = {};
     if (!formData.fullName.trim()) newErrors.fullName = 'Full name is required';
     if (!formData.admissionNo.trim()) {
-      newErrors.admissionNo = role === 'student' ? 'Admission / Roll No is required' : 'Faculty ID is required';
+      newErrors.admissionNo = 'Admission Number is required';
     }
     if (!formData.email.trim()) {
       newErrors.email = 'Registered email is required';
@@ -64,7 +57,7 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
     }
 
     if (!formData.agreeTerms) {
-      newErrors.agreeTerms = 'You must agree to the institutional terms to proceed';
+      newErrors.agreeTerms = 'You must accept the terms to proceed';
     }
 
     setErrors(newErrors);
@@ -89,56 +82,21 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
         admissionNo: formData.admissionNo.toUpperCase(),
         email: formData.email,
         name: formData.fullName,
-        role,
-        department: formData.academicField || (role === 'student' ? 'Computer Science & Engineering' : 'Department of Information Science'),
-        avatar: role === 'student'
-          ? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80'
-          : 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&auto=format&fit=crop&q=80',
+        role: 'student',
+        department: formData.academicField || 'Computer Science & Engineering',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
         loginTime: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-    }, 900);
+    }, 850);
   };
 
   return (
     <div className="w-full">
-      {/* Role Selection */}
-      <div className="mb-4">
-        <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
-          Activate Account As
-        </label>
-        <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100/90 rounded-2xl border border-slate-200/80">
-          <button
-            type="button"
-            onClick={() => setRole('student')}
-            className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
-              role === 'student'
-                ? 'bg-white text-brand-primary shadow-sm shadow-slate-200 border border-slate-200/60'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-            }`}
-          >
-            <GraduationCap className="w-4 h-4" />
-            <span>Student</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setRole('educator')}
-            className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
-              role === 'educator'
-                ? 'bg-white text-brand-primary shadow-sm shadow-slate-200 border border-slate-200/60'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-            }`}
-          >
-            <School className="w-4 h-4" />
-            <span>Faculty</span>
-          </button>
-        </div>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+      <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
         {/* Full Name */}
         <div>
           <label className="block text-xs font-semibold text-slate-700 mb-1">
-            Full Official Name
+            Full Name
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -160,27 +118,15 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
             />
           </div>
           {errors.fullName && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1 font-medium">
-              <ShieldAlert className="w-3.5 h-3.5" />
-              {errors.fullName}
-            </p>
+            <p className="mt-1 text-xs text-rose-500 font-medium">{errors.fullName}</p>
           )}
         </div>
 
-        {/* Admission Number / Faculty ID */}
+        {/* Admission Number */}
         <div>
-          <div className="flex items-center justify-between mb-1">
-            <label className="block text-xs font-semibold text-slate-700">
-              {role === 'student' ? 'Assigned Admission / Roll Number' : 'Official Faculty / Employee ID'}
-            </label>
-            <button
-              type="button"
-              onClick={generateSuggestedId}
-              className="text-[11px] font-semibold text-brand-primary hover:underline flex items-center gap-1"
-            >
-              <Sparkles className="w-3 h-3 text-cyan-500" /> Auto-generate ID
-            </button>
-          </div>
+          <label className="block text-xs font-semibold text-slate-700 mb-1">
+            Admission Number
+          </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
               <IdCard className="w-4 h-4" />
@@ -192,7 +138,7 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
                 setFormData({ ...formData, admissionNo: e.target.value });
                 if (errors.admissionNo) setErrors({ ...errors, admissionNo: null });
               }}
-              placeholder={role === 'student' ? 'e.g. EDM-2026-9104' : 'e.g. FAC-EDM-4021'}
+              placeholder="e.g. EDM-2026-9104"
               className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm transition-all outline-none font-mono uppercase tracking-wide ${
                 errors.admissionNo 
                   ? 'border-rose-300 bg-rose-50/30 text-rose-900' 
@@ -201,17 +147,14 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
             />
           </div>
           {errors.admissionNo && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1 font-medium">
-              <ShieldAlert className="w-3.5 h-3.5" />
-              {errors.admissionNo}
-            </p>
+            <p className="mt-1 text-xs text-rose-500 font-medium">{errors.admissionNo}</p>
           )}
         </div>
 
         {/* Registered Email */}
         <div>
           <label className="block text-xs font-semibold text-slate-700 mb-1">
-            Institutional or Contact Email
+            Student Email
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -224,7 +167,7 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
                 setFormData({ ...formData, email: e.target.value });
                 if (errors.email) setErrors({ ...errors, email: null });
               }}
-              placeholder="e.g. student@eduma.edu"
+              placeholder="e.g. maya.lin@eduma.edu"
               className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm transition-all outline-none ${
                 errors.email 
                   ? 'border-rose-300 bg-rose-50/30 text-rose-900' 
@@ -233,23 +176,20 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
             />
           </div>
           {errors.email && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1 font-medium">
-              <ShieldAlert className="w-3.5 h-3.5" />
-              {errors.email}
-            </p>
+            <p className="mt-1 text-xs text-rose-500 font-medium">{errors.email}</p>
           )}
         </div>
 
         {/* Academic Program */}
         <div>
           <label className="block text-xs font-semibold text-slate-700 mb-1">
-            {role === 'student' ? 'Degree Program / Branch' : 'Teaching Department'}
+            Degree Program / Department
           </label>
           <input
             type="text"
             value={formData.academicField}
             onChange={(e) => setFormData({ ...formData, academicField: e.target.value })}
-            placeholder={role === 'student' ? 'e.g. B.Tech Computer Science (3rd Sem)' : 'e.g. Dept of Computing & AI'}
+            placeholder="e.g. B.Tech Computer Science"
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white focus:border-brand-primary focus:ring-4 focus:ring-brand-100 text-sm text-slate-900 outline-none transition-all"
           />
         </div>
@@ -258,7 +198,7 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Create Password
+              Password
             </label>
             <div className="relative">
               <input
@@ -269,11 +209,7 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
                   if (errors.password) setErrors({ ...errors, password: null });
                 }}
                 placeholder="Min 6 chars"
-                className={`w-full px-3 py-2.5 rounded-xl border text-sm transition-all outline-none ${
-                  errors.password 
-                    ? 'border-rose-300 bg-rose-50/30 text-rose-900' 
-                    : 'border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-100 text-slate-900'
-                }`}
+                className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-100 text-sm text-slate-900 outline-none"
               />
               <button
                 type="button"
@@ -283,14 +219,11 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
                 {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
               </button>
             </div>
-            {errors.password && (
-              <p className="mt-1 text-[11px] text-rose-500 font-medium">{errors.password}</p>
-            )}
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Confirm Password
+              Confirm
             </label>
             <input
               type={showPassword ? 'text' : 'password'}
@@ -300,15 +233,8 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
                 if (errors.confirmPassword) setErrors({ ...errors, confirmPassword: null });
               }}
               placeholder="Re-enter password"
-              className={`w-full px-3 py-2.5 rounded-xl border text-sm transition-all outline-none ${
-                errors.confirmPassword 
-                  ? 'border-rose-300 bg-rose-50/30 text-rose-900' 
-                  : 'border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-100 text-slate-900'
-              }`}
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-100 text-sm text-slate-900 outline-none"
             />
-            {errors.confirmPassword && (
-              <p className="mt-1 text-[11px] text-rose-500 font-medium">{errors.confirmPassword}</p>
-            )}
           </div>
         </div>
 
@@ -322,12 +248,9 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
               className="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-primary focus:ring-brand-primary cursor-pointer"
             />
             <span className="text-xs text-slate-600 leading-tight">
-              I agree to institutional terms & cyber usage guidelines
+              I agree to the institutional IT guidelines & terms
             </span>
           </label>
-          {errors.agreeTerms && (
-            <p className="mt-1 text-xs text-rose-500 font-medium">{errors.agreeTerms}</p>
-          )}
         </div>
 
         {/* Submit */}
@@ -340,7 +263,7 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
             <span>Activating Account...</span>
           ) : (
             <>
-              <span>Register & Sign In</span>
+              <span>Activate Account</span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}
@@ -349,13 +272,13 @@ export default function RegisterForm({ onRegister, onSwitchToLogin, role, setRol
 
       {/* Switch to Login */}
       <div className="mt-4 text-center text-xs text-slate-600">
-        Already registered?{' '}
+        Already activated?{' '}
         <button
           type="button"
           onClick={onSwitchToLogin}
-          className="font-bold text-brand-primary hover:text-brand-deep hover:underline transition"
+          className="font-bold text-brand-primary hover:text-brand-deep hover:underline transition cursor-pointer"
         >
-          Sign in with Admission ID
+          Sign in here
         </button>
       </div>
     </div>

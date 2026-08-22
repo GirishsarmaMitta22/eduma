@@ -1,42 +1,28 @@
 # EDUMA — Smart Learning Platform 🚀
 
-A modern, responsive, and highly smooth demo authentication and campus portal application for **EDUMA ("For Future")** built with React, Vite, Tailwind CSS, and Lucide Icons.
+A modern, responsive, and highly smooth demo login and campus portal application for **EDUMA ("For Future")** built with React, Vite, Tailwind CSS, and Lucide Icons.
 
 ![EDUMA Logo](public/eduma-logo.jpg)
 
 ---
 
-## ✨ Key Features & Architecture
+## ✨ Interface & Architecture
 
-### 1. 🎓 Admission Number / Student ID Authentication
-- **Student Login**: Sign in using **Admission / Roll Number** (e.g. `EDM-2026-8842` / `ADM2026042`).
-- **Faculty Login**: Sign in using **Faculty / Employee ID** (e.g. `FAC-EDM-1092`).
-- **1-Click Demo Fill**: Instant autofill buttons for both Student and Faculty roles for rapid testing.
-- **Account Activation**: Self-registration with auto-generated ID helper and password strength meter.
-- **Credential Recovery**: Reset password via Admission Number / Student ID or registered email.
+### 1. 🔝 Minimal Header Bar
+- **Left**: Official **EDUMA Logo + Brand Name** ("EDUMA — For Future").
+- **Right**: ONLY **"Download App"** button (triggers modal with QR Code, Google Play & Apple App Store links).
 
-### 2. 🌟 Comprehensive Downside Interface Sections
-- **Top Sticky Header**: Glassmorphism navigation bar with quick anchor navigation (`#services`, `#notices`, `#features`, `#helpdesk`).
-- **📢 Live Campus Notices (`AnnouncementsTicker`)**: Filterable circulars for Exams, Scholarships, Hackathons, and Academic Circulars with priority badges.
-- **🏛️ Integrated Campus Micro-Services (`CampusServicesGrid`)**: 6 interactive service cards:
-  - 🎓 Student Academic ERP & Grades
-  - 💳 Smart Fee Payment & Instant Tax Receipts
-  - 📝 Exam Hall Tickets & Seating Plan
-  - 📚 Digital E-Library (IEEE, Springer, 50k+ E-Books)
-  - 💼 Career, Internship & Placement Cell
-  - 🚌 Campus GPS Bus Tracker & Hostel Management
-- **⚡ Technology Bento Grid (`FeatureShowcase`)**:
-  - Adaptive AI Learning Companion
-  - Smart QR & Biometric Attendance Tracker
-  - Ultra-low latency HD Virtual Classrooms
-  - CGPA & Career Predictive Analytics
-  - Bank-grade 256-Bit SSL Campus Security
-- **❓ Searchable Helpdesk & FAQ (`HelpdeskFAQ`)**:
-  - Searchable question accordion for common login & ID issues.
-  - 24/7 IT Helpdesk contact cards (Toll-Free, Email, Office Hours, Location).
-- **🏢 Institutional Trust & Accreditation Footer (`CampusFooter`)**:
-  - ISO/IEC 27001 Security, NAAC A++ Accredited, NEP 2020 Aligned, 256-Bit SSL Badges.
-  - Mobile App Download triggers (Google Play & Apple App Store).
+### 2. 🔐 Pure Student Login (Center Landing Card)
+- **Admission Number**: Username input for student admission number (e.g. `EDM-2026-8842`).
+- **Password**: Secure input with password visibility show/hide toggle.
+- **Forgot Password**: Password reset modal via Admission Number.
+- **Remember Me**: Device session checkbox with SSL badge.
+- **Sign In Button**: Smooth authentication action.
+- **Account Activation**: Toggle to register new student accounts.
+
+### 3. ❓ Downside Sections (Below Login)
+- **FAQs & Campus IT Helpdesk**: Searchable question accordion and 24/7 IT Support contacts (Toll-Free, Email, Office Location, Hours).
+- **Institutional Footer**: Accreditation badges (ISO 27001, NAAC A++, NEP 2020), quick links, and copyright.
 
 ---
 
@@ -56,7 +42,7 @@ A modern, responsive, and highly smooth demo authentication and campus portal ap
    npm install
    ```
 
-2. **Start the development server**:
+2. **Start development server**:
    ```bash
    npm run dev
    ```
@@ -76,4 +62,4 @@ Repository: **[https://github.com/GirishsarmaMitta22/eduma](https://github.com/G
 ### Free Live Domain Deployment (Vercel):
 1. Sign in to [vercel.com](https://vercel.com) with GitHub.
 2. Click **"Add New Project"** &rarr; Select `GirishsarmaMitta22/eduma`.
-3. Click **"Deploy"** to receive an instant live URL (`https://eduma.vercel.app`).
+3. Click **"Deploy"** to receive an instant live URL (e.g. `https://eduma.vercel.app`).
