@@ -1,22 +1,27 @@
 # EDUMA Project — Session & Development Conversation Log
 
 **Repository**: `https://github.com/GirishsarmaMitta22/eduma`  
-**Application**: EDUMA ("For Future") — Smart Learning Platform  
+**Live Deployed Webpage**: `https://girishsarmamitta22.github.io/eduma/`  
+**Application Name / Webpage Title**: `eduma.login`  
 **Updated**: August 22, 2026  
 **AI Pair Programmer**: Antigravity (Google DeepMind)
 
 ---
 
-## 📋 Iteration 4 Updates: Exact Heading & Button Text Refinement
+## 📋 Iteration 5 Updates: Deploy Webpage & Set Webpage Name to `eduma.login`
 
 ### User Request:
-> "replace sigin to eduma to welcome to eduma learning
-> remove the sigin button name to jump in below admission and password boxes thats it dont change any of them except the given changes"
+> "one request deploy the webpage and change the webpage name to eduma.login"
 
 ### Applied Changes:
-1. **Login Title**: Changed heading text from `Sign In to EDUMA` to **`Welcome to EDUMA Learning`**.
-2. **Submit Button**: Changed button action text from `Sign In` to **`Jump In`** (with loading state `Jumping In...`).
-3. Preserved all other layouts, Admission Number username input, password visibility toggle, Forgot Password modal, Top Header with "Download App" button, and downstairs FAQs & Campus IT Helpdesk.
+1. **Webpage Name**:
+   - Updated `<title>` in `index.html` to **`eduma.login`**.
+   - Updated `package.json` project name to **`eduma.login`**.
+2. **Deployment**:
+   - Configured `base: './'` in `vite.config.js` for universal static hosting.
+   - Added automated GitHub Actions deployment workflow in `.github/workflows/deploy.yml`.
+   - Executed `npm run deploy` via `gh-pages` and successfully published production build to the `gh-pages` branch on GitHub.
+   - Live URL: **`https://girishsarmamitta22.github.io/eduma/`**.
 
 ---
 
@@ -24,6 +29,9 @@
 
 ```
 eduma-app/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml              # Automated GitHub Pages CI/CD workflow
 ├── public/
 │   ├── eduma-logo.jpg              # EDUMA logo
 ├── src/
@@ -42,11 +50,11 @@ eduma-app/
 │   ├── App.jsx                     # Top navigation, "Welcome to EDUMA Learning", & Helpdesk
 │   ├── index.css                   # Glassmorphism utilities & mesh gradients
 │   └── main.jsx
-├── index.html
+├── index.html                      # Webpage title: eduma.login
 ├── netlify.toml                    # Netlify SPA routing
-├── package.json
+├── package.json                    # eduma.login & deploy scripts
 ├── README.md
 ├── tailwind.config.js
 ├── vercel.json                     # Vercel SPA routing
-└── vite.config.js
+└── vite.config.js                  # Base relative path for hosting
 ```
