@@ -16,12 +16,14 @@ import {
   ArrowUpRight,
   GraduationCap,
   School,
-  FileText
+  FileText,
+  IdCard,
+  QrCode,
+  Download
 } from 'lucide-react';
 
 export default function DashboardView({ user, onLogout }) {
   useEffect(() => {
-    // Launch celebratory confetti when logging in
     confetti({
       particleCount: 80,
       spread: 70,
@@ -97,8 +99,8 @@ export default function DashboardView({ user, onLogout }) {
             </div>
             <div>
               <span className="font-extrabold text-lg text-slate-900 font-display tracking-tight">EDUMA</span>
-              <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-primary border border-brand-200/60 hidden sm:inline">
-                {isStudent ? 'Student Workspace' : 'Faculty Portal'}
+              <span className="ml-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-primary border border-brand-200/60 hidden sm:inline font-mono">
+                {user.admissionNo || 'ID: EDM-2026-8842'}
               </span>
             </div>
           </div>
@@ -109,7 +111,7 @@ export default function DashboardView({ user, onLogout }) {
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 type="text"
-                placeholder={isStudent ? "Search courses, lectures, notes, notes..." : "Search students, assignments, syllabi..."}
+                placeholder={isStudent ? "Search courses, lecture slides, notes, assignments..." : "Search students, grade sheets, syllabi..."}
                 className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-slate-100/80 hover:bg-slate-100 focus:bg-white rounded-full border border-slate-200/60 focus:border-brand-primary focus:ring-2 focus:ring-brand-100 outline-none transition"
               />
             </div>
@@ -130,13 +132,13 @@ export default function DashboardView({ user, onLogout }) {
               />
               <div className="hidden sm:block text-left">
                 <div className="text-xs font-bold text-slate-800 leading-tight">{user.name}</div>
-                <div className="text-[11px] text-slate-500 capitalize">{user.role}</div>
+                <div className="text-[11px] text-slate-500 font-mono">{user.admissionNo || 'EDM-2026-8842'}</div>
               </div>
             </div>
 
             <button
               onClick={onLogout}
-              className="ml-2 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/60 transition"
+              className="ml-2 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/60 transition cursor-pointer"
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />
@@ -148,7 +150,7 @@ export default function DashboardView({ user, onLogout }) {
 
       {/* Main Dashboard Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8 space-y-6">
-        {/* Welcome Banner */}
+        {/* Welcome Banner with ID Card Highlight */}
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-primary via-brand-600 to-indigo-800 text-white p-6 sm:p-10 shadow-xl">
           <div className="absolute top-0 right-0 -mt-12 -mr-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
           
@@ -156,22 +158,26 @@ export default function DashboardView({ user, onLogout }) {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold mb-3">
                 <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-                <span>Demo Session Active • Logged in at {user.loginTime}</span>
+                <span>Verified {isStudent ? 'Student Account' : 'Faculty Member'} • {user.admissionNo || 'EDM-2026-8842'}</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold font-display">
-                Welcome back, {user.name}! 👋
+                Welcome, {user.name}! 👋
               </h2>
               <p className="mt-2 text-indigo-100 text-sm sm:text-base max-w-xl">
                 {isStudent
-                  ? "You have 2 scheduled live lectures today and 1 AI review test pending. Keep up the 12-day study streak!"
-                  : "34 students submitted the Midterm Machine Learning assignment. Your upcoming lecture starts in 45 minutes."}
+                  ? `Department: ${user.department || 'Computer Science & Engineering'}. You have 2 scheduled lectures today and 1 lab exam pending.`
+                  : `Department: ${user.department || 'Faculty of AI'}. 34 students submitted assignments and your next lecture is at 3:30 PM.`}
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
-              <button className="px-5 py-3 rounded-xl bg-white text-brand-primary font-bold text-xs sm:text-sm shadow-md hover:bg-slate-50 transition flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <button className="px-4 py-2.5 rounded-xl bg-white/15 border border-white/30 text-white font-semibold text-xs sm:text-sm hover:bg-white/25 transition flex items-center gap-2 backdrop-blur-sm">
+                <QrCode className="w-4 h-4 text-cyan-300" />
+                <span>Digital Smart Card</span>
+              </button>
+              <button className="px-5 py-2.5 rounded-xl bg-white text-brand-primary font-bold text-xs sm:text-sm shadow-md hover:bg-slate-50 transition flex items-center gap-2">
                 <Video className="w-4 h-4 text-brand-primary" />
-                <span>{isStudent ? 'Join Live Lecture' : 'Start Virtual Classroom'}</span>
+                <span>{isStudent ? 'Join Live Lecture' : 'Start Live Classroom'}</span>
               </button>
             </div>
           </div>
@@ -185,7 +191,7 @@ export default function DashboardView({ user, onLogout }) {
             </div>
             <div>
               <div className="text-2xl font-black text-slate-900 font-display">{isStudent ? '4' : '3'}</div>
-              <div className="text-xs text-slate-500 font-medium">{isStudent ? 'Active Courses' : 'Taught Courses'}</div>
+              <div className="text-xs text-slate-500 font-medium">{isStudent ? 'Enrolled Courses' : 'Active Classes'}</div>
             </div>
           </div>
 
@@ -194,8 +200,8 @@ export default function DashboardView({ user, onLogout }) {
               <Flame className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-2xl font-black text-slate-900 font-display">12 Days</div>
-              <div className="text-xs text-slate-500 font-medium">Study Streak 🔥</div>
+              <div className="text-2xl font-black text-slate-900 font-display">94.8%</div>
+              <div className="text-xs text-slate-500 font-medium">Semester Attendance</div>
             </div>
           </div>
 
@@ -204,8 +210,8 @@ export default function DashboardView({ user, onLogout }) {
               <Award className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-2xl font-black text-slate-900 font-display">{isStudent ? '98.4%' : '4.95/5'}</div>
-              <div className="text-xs text-slate-500 font-medium">{isStudent ? 'Avg Quiz Score' : 'Instructor Rating'}</div>
+              <div className="text-2xl font-black text-slate-900 font-display">{isStudent ? '3.89' : '4.95/5'}</div>
+              <div className="text-xs text-slate-500 font-medium">{isStudent ? 'Current CGPA (A+)' : 'Faculty Rating'}</div>
             </div>
           </div>
 
@@ -214,8 +220,8 @@ export default function DashboardView({ user, onLogout }) {
               <Clock className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-2xl font-black text-slate-900 font-display">{isStudent ? '28.5 hrs' : '180+'}</div>
-              <div className="text-xs text-slate-500 font-medium">{isStudent ? 'Monthly Study Time' : 'Total Students'}</div>
+              <div className="text-2xl font-black text-slate-900 font-display">{isStudent ? '32.4 hrs' : '180+'}</div>
+              <div className="text-xs text-slate-500 font-medium">{isStudent ? 'Monthly LMS Hours' : 'Students Enrolled'}</div>
             </div>
           </div>
         </div>
@@ -227,11 +233,11 @@ export default function DashboardView({ user, onLogout }) {
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900 font-display flex items-center gap-2">
                 <GraduationCap className="w-5 h-5 text-brand-primary" />
-                <span>{isStudent ? 'Current Enrolled Courses' : 'Active Class Modules'}</span>
+                <span>{isStudent ? 'Current Enrolled Courses' : 'Taught Course Modules'}</span>
               </h3>
-              <a href="#viewall" className="text-xs font-semibold text-brand-primary hover:underline flex items-center gap-1">
-                View Catalog <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              <button className="text-xs font-semibold text-brand-primary hover:underline flex items-center gap-1">
+                View Full Syllabus <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
             </div>
 
             <div className="space-y-3">
@@ -249,7 +255,7 @@ export default function DashboardView({ user, onLogout }) {
                         {course.title}
                       </h4>
                       <p className="text-xs text-slate-500 mt-1">
-                        {isStudent ? `Taught by ${course.instructor}` : `${course.studentsEnrolled} Active Students • ${course.pendingGrading} to grade`}
+                        {isStudent ? `Instructor: ${course.instructor}` : `${course.studentsEnrolled} Enrolled • ${course.pendingGrading} to grade`}
                       </p>
                     </div>
                     {isStudent && (
@@ -269,14 +275,14 @@ export default function DashboardView({ user, onLogout }) {
                       </div>
                       <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
                         <span className="truncate max-w-[280px]">Next: {course.nextLesson}</span>
-                        <button className="text-brand-primary font-semibold hover:underline">Resume &rarr;</button>
+                        <button className="text-brand-primary font-semibold hover:underline">Resume Module &rarr;</button>
                       </div>
                     </div>
                   ) : (
                     <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="text-slate-500 font-medium">Next lecture: <strong className="text-slate-800">{course.nextSession}</strong></span>
+                      <span className="text-slate-500 font-medium">Session: <strong className="text-slate-800">{course.nextSession}</strong></span>
                       <button className="px-3 py-1.5 rounded-lg bg-brand-primary text-white font-semibold text-xs hover:bg-brand-hover transition">
-                        Open Classroom
+                        Enter Lecture Hall
                       </button>
                     </div>
                   )}
@@ -285,7 +291,7 @@ export default function DashboardView({ user, onLogout }) {
             </div>
           </div>
 
-          {/* Right Column: AI Tutor & Upcoming Agenda */}
+          {/* Right Column: AI Tutor & Schedule */}
           <div className="space-y-6">
             {/* AI Tutor Card */}
             <div className="bg-gradient-to-br from-indigo-900 via-brand-900 to-slate-900 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
@@ -293,20 +299,20 @@ export default function DashboardView({ user, onLogout }) {
               
               <div className="flex items-center gap-2 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-2">
                 <Sparkles className="w-4 h-4" />
-                <span>EDUMA AI Study Buddy</span>
+                <span>EDUMA AI Academic Companion</span>
               </div>
-              <h4 className="text-base font-bold font-display">Need help with today's topic?</h4>
+              <h4 className="text-base font-bold font-display">Need instant doubt clearance?</h4>
               <p className="text-xs text-slate-300 mt-1 mb-4 leading-relaxed">
-                Ask instant questions, summarize lecture slides, or generate tailored mock quiz flashcards in seconds.
+                Ask questions from your course curriculum, summarize textbook chapters, or generate practice exam sets.
               </p>
 
               <div className="relative">
                 <input
                   type="text"
-                  placeholder="e.g. Explain backprop step by step..."
+                  placeholder="e.g. Generate 5 practice MCQs for neural nets..."
                   className="w-full pl-3 pr-20 py-2.5 text-xs rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:bg-white/20 focus:border-cyan-300 transition"
                 />
-                <button className="absolute right-1.5 top-1.5 px-3 py-1 bg-cyan-400 text-slate-900 rounded-lg text-xs font-bold hover:bg-cyan-300 transition">
+                <button className="absolute right-1.5 top-1.5 px-3 py-1 bg-cyan-400 text-slate-900 rounded-lg text-xs font-bold hover:bg-cyan-300 transition cursor-pointer">
                   Ask AI
                 </button>
               </div>
@@ -316,7 +322,7 @@ export default function DashboardView({ user, onLogout }) {
             <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
               <h4 className="text-sm font-bold text-slate-900 font-display flex items-center gap-2 mb-4">
                 <Calendar className="w-4 h-4 text-brand-primary" />
-                <span>Today's Schedule</span>
+                <span>Academic Schedule</span>
               </h4>
 
               <div className="space-y-3">
@@ -326,7 +332,7 @@ export default function DashboardView({ user, onLogout }) {
                   </div>
                   <div className="text-xs">
                     <div className="font-bold text-slate-800">Deep Learning Lab Session</div>
-                    <div className="text-slate-500 text-[11px]">Room Virtual #4 • With Prof. Sarah</div>
+                    <div className="text-slate-500 text-[11px]">Virtual Lab Room #4 • Prof. Sarah Chen</div>
                   </div>
                 </div>
 
@@ -335,8 +341,8 @@ export default function DashboardView({ user, onLogout }) {
                     02:30<br/><span className="text-[10px] text-slate-400 font-normal">PM</span>
                   </div>
                   <div className="text-xs">
-                    <div className="font-bold text-slate-800">Peer Code Review & Group Work</div>
-                    <div className="text-slate-500 text-[11px]">Discord & EDUMA Hub</div>
+                    <div className="font-bold text-slate-800">Peer Code Review & Project Sprint</div>
+                    <div className="text-slate-500 text-[11px]">Online Collaboration Hub</div>
                   </div>
                 </div>
               </div>
