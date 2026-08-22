@@ -1,15 +1,15 @@
 # eduma.login 🚀
 
-A modern, responsive, and highly smooth demo login and campus portal application for **EDUMA ("For Future")** built with React, Vite, Tailwind CSS, and Lucide Icons.
+A modern, responsive, and highly smooth authentication and campus portal application for **EDUMA ("For Future")** built with React, Vite, Tailwind CSS, and Lucide Icons.
 
-![EDUMA Logo](public/eduma-logo.jpg)
+![EDUMA Logo](src/assets/eduma-logo.jpg)
 
 ---
 
 ## 🌐 Live Deployed Application
 
-- **Live URL**: **[https://girishsarmamitta22.github.io/eduma/](https://girishsarmamitta22.github.io/eduma/)**
-- **GitHub Repository**: **[https://github.com/GirishsarmaMitta22/eduma](https://github.com/GirishsarmaMitta22/eduma)**
+- **Live Deployed Webpage**: **[https://girishsarmamitta22.github.io/eduma/](https://girishsarmamitta22.github.io/eduma/)**
+- **Custom Domain**: `https://eduma300.login` (or connect your custom DNS domain)
 - **Webpage Name**: `eduma.login`
 
 ---

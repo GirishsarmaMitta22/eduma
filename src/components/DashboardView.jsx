@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
+import edumaLogo from '../assets/eduma-logo.jpg';
 import { 
   LogOut, 
   BookOpen, 
@@ -95,7 +96,7 @@ export default function DashboardView({ user, onLogout }) {
           {/* Brand Logo */}
           <div className="flex items-center gap-3">
             <div className="p-1.5 bg-white rounded-xl shadow-xs border border-slate-200">
-              <img src="/eduma-logo.jpg" alt="EDUMA" className="h-9 w-auto object-contain" />
+              <img src={edumaLogo} alt="EDUMA" className="h-9 w-auto object-contain" />
             </div>
             <div>
               <span className="font-extrabold text-lg text-slate-900 font-display tracking-tight">EDUMA</span>

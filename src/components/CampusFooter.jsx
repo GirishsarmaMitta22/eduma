@@ -1,4 +1,5 @@
 import React from 'react';
+import edumaLogo from '../assets/eduma-logo.jpg';
 import { 
   ShieldCheck, 
   Award, 
@@ -57,7 +58,7 @@ export default function CampusFooter() {
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-white rounded-2xl shadow-xs">
-                <img src="/eduma-logo.jpg" alt="EDUMA Logo" className="h-10 w-auto object-contain" />
+                <img src={edumaLogo} alt="EDUMA Logo" className="h-10 w-auto object-contain" />
               </div>
               <div>
                 <span className="text-xl font-extrabold text-white font-display">EDUMA</span>

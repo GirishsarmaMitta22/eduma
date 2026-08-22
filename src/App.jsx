@@ -8,6 +8,7 @@ import DashboardView from './components/DashboardView';
 import HelpdeskFAQ from './components/HelpdeskFAQ';
 import CampusFooter from './components/CampusFooter';
 import Toast from './components/Toast';
+import edumaLogo from './assets/eduma-logo.jpg';
 import { Smartphone, ShieldCheck } from 'lucide-react';
 
 export default function App() {
@@ -86,7 +87,7 @@ export default function App() {
           {/* Left: EDUMA Logo and Name */}
           <a href="#" className="flex items-center gap-3 group">
             <div className="p-1.5 bg-white rounded-xl shadow-2xs border border-slate-100 group-hover:scale-105 transition">
-              <img src="/eduma-logo.jpg" alt="EDUMA Logo" className="h-9 w-auto object-contain" />
+              <img src={edumaLogo} alt="EDUMA Logo" className="h-9 w-auto object-contain" />
             </div>
             <div>
               <span className="font-extrabold text-slate-900 font-display text-lg sm:text-xl tracking-tight">EDUMA</span>
@@ -122,7 +123,7 @@ export default function App() {
               <div>
                 {/* Mobile-only logo header */}
                 <div className="lg:hidden flex items-center gap-3 mb-6 pb-4 border-b border-slate-200/80">
-                  <img src="/eduma-logo.jpg" alt="EDUMA Logo" className="h-10 w-auto object-contain" />
+                  <img src={edumaLogo} alt="EDUMA Logo" className="h-10 w-auto object-contain" />
                   <div>
                     <h2 className="font-extrabold text-slate-900 font-display text-lg">EDUMA</h2>
                     <p className="text-[11px] text-brand-primary font-bold uppercase tracking-wider">For Future</p>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Sparkles, GraduationCap, Users, BookOpen, ShieldCheck, Award } from 'lucide-react';
+import edumaLogo from '../assets/eduma-logo.jpg';
 
 export default function HeroBanner() {
   return (
@@ -27,7 +28,7 @@ export default function HeroBanner() {
         <div className="flex items-center gap-4 mb-4">
           <div className="p-2.5 bg-white/95 rounded-2xl shadow-lg shadow-black/10 backdrop-blur-sm border border-white/40 group transition-transform duration-300 hover:scale-105">
             <img 
-              src="/eduma-logo.jpg" 
+              src={edumaLogo} 
               alt="EDUMA Logo" 
               className="h-14 sm:h-16 w-auto object-contain drop-shadow-sm" 
             />
