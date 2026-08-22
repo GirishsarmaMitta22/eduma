@@ -132,7 +132,7 @@ export default function App() {
                 {/* Header title */}
                 <div className="mb-6">
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
-                    {authView === 'login' ? 'Sign In to EDUMA' : 'Activate Portal Account'}
+                    {authView === 'login' ? 'Welcome to EDUMA Learning' : 'Activate Portal Account'}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
                     {authView === 'login'
